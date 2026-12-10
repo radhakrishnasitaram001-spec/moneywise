@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="MoneyWise — a simple pocket money and savings tracker for students.">
+  <title>MoneyWise — Pocket Money Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="MoneyWise home"><span class="brand-mark">₹</span><span>moneywise</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-link" href="#transactions"><span class="nav-icon">↕</span> Transactions</a>
+      <a class="nav-link" href="#savings"><span class="nav-icon">◎</span> Savings goal</a>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">⌑</span><strong>Your money, your device.</strong><p>Your entries are saved privately in this browser. No account needed.</p></div>
+        <div class="side-foot">IAIB 2026 · Screening Project</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL FINANCE · STUDENT EDITION</div><h1>Good money habits start here<span class="title-dot">.</span></h1><p class="subheading">A clearer view of your pocket money, one entry at a time.</p></div>
+        <div class="top-actions"><span class="local-badge"><span></span> Saved on this device</span><button class="primary-btn" id="addTopBtn">＋ Add transaction</button></div>
+      </header>
+
+      <section id="overview" class="stats-grid" aria-label="Money overview">
+        <article class="stat-card balance-card"><div class="stat-top"><span>Current balance</span><span class="stat-icon">₹</span></div><div class="stat-value" id="balanceValue">₹0.00</div><div class="stat-foot"><span class="mini-dot green"></span> Money available right now</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Total received</span><span class="stat-icon green-icon">↙</span></div><div class="stat-value" id="incomeValue">₹0.00</div><div class="stat-foot">All money coming in</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Total spent</span><span class="stat-icon orange-icon">↗</span></div><div class="stat-value" id="expenseValue">₹0.00</div><div class="stat-foot">All recorded expenses</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel spending-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR BREAKDOWN</div><h2>Where it goes</h2></div><span class="period-pill">All time</span></div>
+          <div class="chart-layout"><div class="donut-wrap"><div class="donut" id="donutChart"><div class="donut-center"><strong id="chartTotal">₹0</strong><span>Total spent</span></div></div></div><div id="categoryLegend" class="legend"><div class="empty-legend">Your spending categories will appear here.</div></div></div>
+        </article>
+
+        <article class="panel goal-panel" id="savings">
+          <div class="panel-heading"><div><div class="eyebrow">SOMETHING TO LOOK FORWARD TO</div><h2>Savings goal</h2></div><span class="goal-icon">✳</span></div>
+          <div id="goalEmpty" class="goal-empty"><div class="goal-illustration">◎</div><h3>Give your savings a purpose</h3><p>Choose what you’re saving for, set a target and a date. We’ll help you track your progress.</p><button class="outline-btn" id="setGoalBtn">＋ Set a savings goal</button></div>
+          <div id="goalDetails" class="goal-details hidden"><div class="goal-name-row"><div><span class="muted-label">SAVING FOR</span><h3 id="goalName">Your goal</h3></div><button class="text-btn" id="editGoalBtn">Edit goal</button></div><div class="goal-amount-row"><strong id="goalSaved">₹0</strong><span>of <b id="goalTarget">₹0</b></span></div><div class="progress-track"><div id="goalProgress" class="progress-fill"></div></div><div class="progress-meta"><span id="progressPercent">0% saved</span><span id="goalDate">Target date</span></div><div id="goalMessage" class="goal-message"></div></div>
+        </article>
+      </section>
+
+      <section class="panel alerts-panel">
+        <div class="panel-heading"><div><div class="eyebrow">A LITTLE GUIDANCE</div><h2>Smart insights</h2></div><span class="insight-label">Updates with your activity</span></div>
+        <div class="alerts-grid" id="alertsList"><div class="alert-card"><span class="alert-symbol">✦</span><div><strong>Start with one small step</strong><p>Add a transaction and your personalised money insights will show up here.</p></div></div></div>
+      </section>
+
+      <section id="transactions" class="panel transactions-panel">
+        <div class="transactions-head"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent transactions</h2><p class="section-desc">A record of money received and spent.</p></div><button class="primary-btn compact" id="addListBtn">＋ Add entry</button></div>
+        <div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search notes or categories..." aria-label="Search transactions"></label><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Pocket money</option><option>Food & snacks</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Other</option></select><div class="date-filter"><label for="fromDate">From</label><input type="date" id="fromDate"><label for="toDate">To</label><input type="date" id="toDate"></div><button class="clear-btn" id="clearFilters">Clear</button></div>
+        <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>CATEGORY</th><th class="align-right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"><tr><td colspan="5" class="empty-row"><div class="empty-icon">↕</div><strong>No transactions yet</strong><p>Add your first entry to see it here.</p></td></tr></tbody></table></div>
+        <div class="table-footer"><span id="recordCount">0 records</span><span>Newest first</span></div>
+      </section>
+      <footer class="footer"><span>MoneyWise <span class="footer-dot">●</span> IAIB 2026</span><span>Simple habits. Smarter savings.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+    <form class="modal" id="entryForm" novalidate><div class="modal-head"><div><div class="eyebrow">MONEY ACTIVITY</div><h2 id="entryModalTitle">Add transaction</h2></div><button type="button" class="close-btn" data-close="entryModal" aria-label="Close">×</button></div>
+      <div class="type-toggle"><label><input type="radio" name="type" value="in" checked><span class="type-in">↙ Money in</span></label><label><input type="radio" name="type" value="out"><span class="type-out">↗ Money out</span></label></div>
+      <div class="form-grid"><label class="field full"><span>Date <b>*</b></span><input type="date" id="entryDate" required></label><label class="field"><span>Category <b>*</b></span><select id="entryCategory" required><option value="">Choose category</option><option>Pocket money</option><option>Food & snacks</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Other</option></select></label><label class="field"><span>Amount (₹) <b>*</b></span><input type="number" id="entryAmount" min="0.01" step="0.01" placeholder="e.g. 150" required></label><label class="field full"><span>Note <small>OPTIONAL</small></span><input type="text" id="entryNote" maxlength="80" placeholder="What was this for?"></label></div>
+      <p class="form-error" id="entryError" role="alert"></p><div class="modal-actions"><button type="button" class="cancel-btn" data-close="entryModal">Cancel</button><button type="submit" class="primary-btn" id="saveEntryBtn">Save transaction</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop hidden" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <form class="modal goal-form" id="goalForm" novalidate><div class="modal-head"><div><div class="eyebrow">MAKE IT HAPPEN</div><h2 id="goalModalTitle">Set your savings goal</h2></div><button type="button" class="close-btn" data-close="goalModal" aria-label="Close">×</button></div><label class="field"><span>What are you saving for? <b>*</b></span><input id="goalTitleInput" maxlength="50" placeholder="e.g. A new bicycle" required></label><div class="form-grid"><label class="field"><span>Target amount (₹) <b>*</b></span><input type="number" id="goalAmountInput" min="0.01" step="0.01" placeholder="2000" required></label><label class="field"><span>Target date <b>*</b></span><input type="date" id="goalDateInput" required></label></div><p class="form-error" id="goalError" role="alert"></p><div class="modal-actions"><button type="button" class="cancel-btn" data-close="goalModal">Cancel</button><button type="submit" class="primary-btn">Save goal</button></div></form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
