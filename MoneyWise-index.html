@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4657b8"><meta name="description" content="MoneyWise — a playful pocket-money, budgeting and savings companion for students.">
+<title>MoneyWise — Make every rupee count</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <a class="brand" href="#home"><span class="brand-icon">₹</span> MoneyWise</a>
+ <nav><a href="#dashboard" data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</a><a href="#activity" data-en="Activity" data-hi="गतिविधि">Activity</a><a href="#learn" data-en="Learn & play" data-hi="सीखें और खेलें">Learn & play</a></nav>
+ <div class="top-right"><select id="language" aria-label="Language"><option value="en">EN</option><option value="hi">हिंदी</option></select><span class="privacy">● <span data-en="Private on this device" data-hi="इस डिवाइस पर सुरक्षित">Private on this device</span></span></div>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="hero-copy"><span class="kicker" data-en="YOUR POCKET MONEY, YOUR SUPERPOWER" data-hi="आपका पॉकेट मनी, आपकी ताकत">YOUR POCKET MONEY, YOUR SUPERPOWER</span>
+ <h1 data-en="Make every rupee<br> <em>count.</em>" data-hi="हर रुपये को<br><em>महत्व दें।</em>">Make every rupee<br><em>count.</em></h1>
+ <p data-en="Build smart money habits, reach your goals and make saving feel like a game." data-hi="पैसों की अच्छी आदतें बनाएं, लक्ष्य पूरे करें और बचत को मज़ेदार बनाएं।">Build smart money habits, reach your goals and make saving feel like a game.</p>
+ <button class="btn pink" id="addTopBtn">＋ <span data-en="Add a transaction" data-hi="लेन-देन जोड़ें">Add a transaction</span></button>
+ </div>
+ <div class="hero-art"><div class="bolt">ϟ <b id="points">0</b><small> XP</small></div><div class="hero-card"><div class="card-top"><span>✦ MONEY QUEST</span><span class="level" id="level">LEVEL 1</span></div><div class="big-emoji">🏡</div><h3 data-en="Your future is<br>worth saving for." data-hi="आपका भविष्य<br>बचत के योग्य है।">Your future is<br>worth saving for.</h3><div class="mini-progress"><i id="xpBar"></i></div><small id="xpText">0 / 100 XP to next level</small></div><div class="coin coin-one">₹</div><div class="coin coin-two">★</div></div>
+</section>
+<section id="dashboard" class="stats">
+ <article class="stat purple"><span data-en="Available balance" data-hi="उपलब्ध बैलेंस">Available balance</span><strong id="balanceValue">₹0</strong><small data-en="Money received minus money spent" data-hi="कुल प्राप्त राशि में से खर्च घटाकर">Money received minus money spent</small></article>
+ <article class="stat yellow"><span data-en="Total received" data-hi="कुल प्राप्त">Total received</span><strong id="incomeValue">₹0</strong><small data-en="Your money coming in" data-hi="आपके पास आया पैसा">Your money coming in</small></article>
+ <article class="stat mint"><span data-en="Total spent" data-hi="कुल खर्च">Total spent</span><strong id="expenseValue">₹0</strong><small data-en="Your recorded expenses" data-hi="आपके दर्ज किए खर्च">Your recorded expenses</small></article>
+ <article class="stat pink-stat"><span data-en="Saving streak" data-hi="बचत स्ट्रीक">Saving streak</span><strong><span id="streakValue">0</span> 🔥</strong><small data-en="Consecutive no-spend days" data-hi="लगातार बिना खर्च के दिन">Consecutive no-spend days</small></article>
+</section>
+<section class="grid two">
+ <article class="panel">
+  <div class="section-head"><div><span class="eyebrow" data-en="SPENDING SNAPSHOT" data-hi="खर्च का सारांश">SPENDING SNAPSHOT</span><h2 data-en="Where does it go?" data-hi="पैसा कहाँ जाता है?">Where does it go?</h2></div><span class="pill">✦ <span data-en="Your activity" data-hi="आपकी गतिविधि">Your activity</span></span></div>
+  <div class="chart-row"><div class="donut" id="donutChart"><div><strong id="chartTotal">₹0</strong><small data-en="spent" data-hi="खर्च">spent</small></div></div><div id="categoryLegend" class="legend">Add an expense to see your categories.</div></div>
+ </article>
+ <article class="panel">
+  <div class="section-head"><div><span class="eyebrow" data-en="YOUR NEXT MILESTONE" data-hi="आपका अगला लक्ष्य">YOUR NEXT MILESTONE</span><h2 data-en="Savings goal" data-hi="बचत लक्ष्य">Savings goal</h2></div><span class="emoji-icon">🎯</span></div>
+  <div id="goalEmpty" class="empty-goal"><div class="illustration">🏆</div><h3 data-en="Dream it. Save for it." data-hi="सपना देखें, बचत करें।">Dream it. Save for it.</h3><p data-en="Create a target and watch your progress grow." data-hi="लक्ष्य बनाएं और अपनी प्रगति देखें।">Create a target and watch your progress grow.</p><button class="btn outline" id="setGoalBtn">＋ <span data-en="Create a goal" data-hi="लक्ष्य बनाएं">Create a goal</span></button></div>
+  <div id="goalDetails" class="hidden"><div class="goal-title"><h3 id="goalName"></h3><button class="text-btn" id="editGoalBtn" data-en="Edit" data-hi="बदलें">Edit</button></div><strong class="goal-number" id="goalSaved">₹0</strong><span class="muted"> of <b id="goalTarget">₹0</b></span><div class="track"><i id="goalProgress"></i></div><div class="between"><b id="progressPercent">0%</b><span id="goalDate"></span></div><p id="goalMessage" class="tip"></p></div>
+ </article>
+</section>
+<section class="grid two">
+ <article class="panel">
+  <div class="section-head"><div><span class="eyebrow" data-en="PLAN AHEAD" data-hi="पहले से योजना बनाएं">PLAN AHEAD</span><h2 data-en="Monthly budget" data-hi="मासिक बजट">Monthly budget</h2></div><span class="emoji-icon">🧠</span></div>
+  <div class="budget-row"><div><small data-en="Spent this month" data-hi="इस महीने खर्च">Spent this month</small><strong id="monthSpent">₹0</strong></div><div class="right"><small data-en="Monthly limit" data-hi="मासिक सीमा">Monthly limit</small><strong id="budgetLimit">Not set</strong></div></div>
+  <div class="track budget-track"><i id="budgetProgress"></i></div><div class="between"><span id="budgetMessage" class="tip">Set a limit to stay on track.</span><button class="text-btn" id="budgetBtn" data-en="Set budget" data-hi="बजट सेट करें">Set budget</button></div>
+ </article>
+ <article class="panel coach">
+  <div class="section-head"><div><span class="eyebrow" data-en="SMART MONEY COACH" data-hi="स्मार्ट मनी कोच">SMART MONEY COACH</span><h2 data-en="A little advice goes far." data-hi="छोटी सलाह, बड़ा फायदा।">A little advice goes far.</h2></div><span class="emoji-icon">✨</span></div>
+  <div id="coachAdvice" class="coach-message">Add a few transactions and your Money Coach will share practical tips based on your activity.</div>
+  <small class="disclaimer" data-en="Rule-based guidance from your on-device entries; not professional financial advice." data-hi="आपकी डिवाइस पर दर्ज जानकारी पर आधारित सुझाव; पेशेवर वित्तीय सलाह नहीं।">Rule-based guidance from your on-device entries; not professional financial advice.</small>
+ </article>
+</section>
+<section class="grid two">
+ <article class="panel">
+  <div class="section-head"><div><span class="eyebrow" data-en="TRY A SCENARIO" data-hi="एक उदाहरण आज़माएं">TRY A SCENARIO</span><h2 data-en="What if I save…?" data-hi="अगर मैं बचत करूँ तो?">What if I save…?</h2></div><span class="emoji-icon">🚀</span></div>
+  <label class="field-label" for="dailySave" data-en="I save this much every day" data-hi="मैं हर दिन इतनी बचत करूँ">I save this much every day</label>
+  <div class="sim-input"><span>₹</span><input id="dailySave" type="number" min="1" max="100000" value="20"><span data-en="per day" data-hi="प्रतिदिन">per day</span></div>
+  <div class="simulation"><strong id="simWeek">₹140</strong><span data-en="in 7 days" data-hi="7 दिनों में">in 7 days</span><strong id="simMonth">₹600</strong><span data-en="in 30 days" data-hi="30 दिनों में">in 30 days</span><strong id="simYear">₹7,300</strong><span data-en="in 365 days" data-hi="365 दिनों में">in 365 days</span></div>
+ </article>
+ <article class="panel">
+  <div class="section-head"><div><span class="eyebrow" data-en="CELEBRATE PROGRESS" data-hi="अपनी प्रगति का जश्न">CELEBRATE PROGRESS</span><h2 data-en="Your badges" data-hi="आपके बैज">Your badges</h2></div><span class="emoji-icon">🏅</span></div>
+  <div class="badges" id="badges"><div class="badge locked">🔒<small>First entry</small></div><div class="badge locked">🔒<small>Goal setter</small></div><div class="badge locked">🔒<small>Budget boss</small></div><div class="badge locked">🔒<small>Saving star</small></div></div>
+ </article>
+</section>
+<section id="activity" class="panel activity">
+ <div class="section-head"><div><span class="eyebrow" data-en="YOUR MONEY STORY" data-hi="आपके पैसों का रिकॉर्ड">YOUR MONEY STORY</span><h2 data-en="Transactions" data-hi="लेन-देन">Transactions</h2><p class="muted" data-en="Every small step adds up." data-hi="हर छोटा कदम मायने रखता है।">Every small step adds up.</p></div><button class="btn" id="addListBtn">＋ <span data-en="Add entry" data-hi="एंट्री जोड़ें">Add entry</span></button></div>
+ <div class="filters"><input id="searchInput" type="search" placeholder="Search notes or categories…" aria-label="Search"><select id="categoryFilter"><option value="">All categories</option><option>Pocket money</option><option>Food & snacks</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Other</option></select><label>From <input type="date" id="fromDate"></label><label>To <input type="date" id="toDate"></label><button class="text-btn" id="clearFilters">Clear</button></div>
+ <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>CATEGORY</th><th class="align-right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"><tr><td colspan="5" class="empty-row">No entries yet — add your first one!</td></tr></tbody></table></div><div class="table-foot"><span id="recordCount">0 records</span><span>Newest first</span></div>
+</section>
+<section id="learn" class="panel learn">
+ <div class="section-head"><div><span class="eyebrow" data-en="LEVEL UP YOUR MONEY SKILLS" data-hi="पैसों की समझ बढ़ाएं">LEVEL UP YOUR MONEY SKILLS</span><h2 data-en="Money quiz" data-hi="मनी क्विज़">Money quiz</h2><p class="muted" data-en="Quick questions. Smarter decisions." data-hi="छोटे सवाल, बेहतर फैसले।">Quick questions. Smarter decisions.</p></div><span class="emoji-icon">⚡</span></div>
+ <div class="quiz-card"><div class="quiz-meta"><span id="quizCount">QUESTION 1 / 3</span><span id="quizScore">0 XP earned</span></div><h3 id="quizQuestion">Why is it useful to set a savings goal?</h3><div id="quizOptions" class="quiz-options"></div><p id="quizFeedback" aria-live="polite"></p><button class="btn pink" id="nextQuestion" disabled data-en="Next question →" data-hi="अगला सवाल →">Next question →</button></div>
+</section>
+<section class="panel alerts">
+ <div class="section-head"><div><span class="eyebrow" data-en="PERSONALIZED NUDGES" data-hi="आपके लिए सुझाव">PERSONALIZED NUDGES</span><h2 data-en="Smart alerts" data-hi="स्मार्ट अलर्ट">Smart alerts</h2></div><span class="pill">LIVE</span></div><div id="alertsList" class="alert-list"></div>
+</section>
+<footer>MoneyWise · Student edition <span>Track your money. Build your future.</span></footer>
+</main></div>
+<div class="backdrop hidden" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryTitle"><form class="modal" id="entryForm" novalidate><div class="modal-head"><div><span class="eyebrow">MONEY ACTIVITY</span><h2 id="entryTitle">Add transaction</h2></div><button type="button" class="close" data-close="entryModal">×</button></div><div class="type-toggle"><label><input type="radio" name="type" value="in" checked><span>↙ Money in</span></label><label><input type="radio" name="type" value="out"><span>↗ Money out</span></label></div><div class="form-grid"><label>Date<input type="date" id="entryDate" required></label><label>Category<select id="entryCategory" required><option value="">Choose</option><option>Pocket money</option><option>Food & snacks</option><option>Travel</option><option>Books</option><option>Entertainment</option><option>Other</option></select></label><label>Amount (₹)<input type="number" id="entryAmount" min=".01" step=".01" required></label><label class="full">Note (optional)<input id="entryNote" maxlength="80" placeholder="What was it for?"></label></div><p id="entryError" class="error"></p><div class="modal-actions"><button type="button" class="btn outline" data-close="entryModal">Cancel</button><button class="btn" type="submit" id="saveEntryBtn">Save transaction</button></div></form></div>
+<div class="backdrop hidden" id="goalModal" role="dialog" aria-modal="true"><form class="modal" id="goalForm" novalidate><div class="modal-head"><div><span class="eyebrow">MAKE IT HAPPEN</span><h2>Set a savings goal</h2></div><button type="button" class="close" data-close="goalModal">×</button></div><label>Goal name<input id="goalTitleInput" maxlength="50" required placeholder="e.g. Headphones"></label><div class="form-grid"><label>Target (₹)<input type="number" id="goalAmountInput" min=".01" required></label><label>Target date<input type="date" id="goalDateInput" required></label></div><p id="goalError" class="error"></p><div class="modal-actions"><button type="button" class="btn outline" data-close="goalModal">Cancel</button><button class="btn" type="submit">Save goal</button></div></form></div>
+<div class="backdrop hidden" id="budgetModal" role="dialog" aria-modal="true"><form class="modal" id="budgetForm"><div class="modal-head"><div><span class="eyebrow">PLAN AHEAD</span><h2>Monthly spending limit</h2></div><button type="button" class="close" data-close="budgetModal">×</button></div><label>Budget amount (₹)<input type="number" id="budgetAmount" min="1" required></label><div class="modal-actions"><button type="button" class="btn outline" data-close="budgetModal">Cancel</button><button class="btn" type="submit">Save budget</button></div></form></div>
+<div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+</body></html>
